@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#fff7fa" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#191119" media="(prefers-color-scheme: dark)">
+<title>Installa Nyra CLI su Linux e macOS | Aura CLI</title>
+<meta name="description" content="Come installare, aggiornare e disinstallare Nyra CLI, l'assistente AI di Aura per il terminale. Un solo comando su Linux e macOS, senza sudo.">
+<link rel="canonical" href="https://cli.aurastudioitalia.it/nyra/">
+<link rel="icon" type="image/jpeg" href="/images/aura.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@6..144,400..800&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,400,0..1,0&amp;icon_names=apps,arrow_forward,check,close,code,content_copy,delete,download,error,expand_more,favorite,forum,home,language,menu,shield_person,support_agent,terminal&amp;display=block">
+<link rel="stylesheet" href="/assets/css/aura.css">
+<link rel="stylesheet" href="/assets/css/cli.css">
+<meta property="og:title" content="Installa Nyra CLI su Linux e macOS | Aura CLI">
+<meta property="og:description" content="Come installare, aggiornare e disinstallare Nyra CLI, l'assistente AI di Aura per il terminale. Un solo comando su Linux e macOS, senza sudo.">
+<meta property="og:image" content="https://aurastudioitalia.it/images/og-aura.jpg">
+<meta property="og:locale" content="it_IT">
+<meta property="og:site_name" content="Aura Studio Italia">
+<meta property="og:url" content="https://cli.aurastudioitalia.it/nyra/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<script src="/assets/js/app.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#contenuto">Vai al contenuto</a>
+<div class="scroll-progress" aria-hidden="true"></div>
+
+<header class="top-bar" id="top-bar">
+  <div class="top-bar-inner">
+    <a class="brand" href="/" aria-label="Aura CLI, vai alla home">
+      <img src="/images/aura.jpg" width="40" height="40" alt="">
+      <span class="brand-name">Aura</span>
+      <span class="brand-tag">CLI</span>
+    </a>
+    <nav class="nav-bar" aria-label="Navigazione principale">
+      <ul role="list">
+        <li><a class="nav-bar-link" href="/"><span class="icon" aria-hidden="true">home</span><span>Home</span></a></li>
+        <li><a class="nav-bar-link is-active" href="/nyra/" aria-current="page"><span class="icon icon-filled" aria-hidden="true">terminal</span><span>Nyra CLI</span></a></li>
+        <li><a class="nav-bar-link" href="https://github.com/AuraStudioItalia"><span class="icon" aria-hidden="true">code</span><span>Codice</span></a></li>
+        <li><a class="nav-bar-link" href="https://aurastudioitalia.it/dona.html"><span class="icon" aria-hidden="true">favorite</span><span>Dona</span></a></li>
+        <li><a class="nav-bar-link" href="https://support.aurastudioitalia.it"><span class="icon" aria-hidden="true">support_agent</span><span>Supporto</span></a></li>
+        <li><a class="nav-bar-link" href="https://aurastudioitalia.it"><span class="icon" aria-hidden="true">language</span><span>Sito Aura</span></a></li>
+      </ul>
+    </nav>
+    <div class="top-bar-actions">
+      <a class="btn btn-filled btn-s top-cta" href="/nyra/#installa"><span class="btn-label">Installa Nyra</span></a>
+      <button type="button" class="icon-btn icon-btn-standard" id="menu-open" aria-label="Apri il menu" aria-haspopup="dialog" aria-controls="drawer" aria-expanded="false"><span class="icon" aria-hidden="true">menu</span></button>
+    </div>
+  </div>
+</header>
+
+<dialog class="drawer" id="drawer" aria-labelledby="drawer-title">
+  <div class="drawer-head">
+    <p class="title-l" id="drawer-title">Menu</p>
+    <button type="button" class="icon-btn icon-btn-standard" id="menu-close" aria-label="Chiudi il menu"><span class="icon" aria-hidden="true">close</span></button>
+  </div>
+  <nav aria-label="Menu completo">
+    <ul role="list" class="drawer-list">
+        <li><a class="drawer-link" href="/"><span class="icon" aria-hidden="true">home</span><span>Home</span></a></li>
+        <li><a class="drawer-link is-active" href="/nyra/" aria-current="page"><span class="icon icon-filled" aria-hidden="true">terminal</span><span>Nyra CLI</span></a></li>
+        <li><a class="drawer-link" href="https://github.com/AuraStudioItalia"><span class="icon" aria-hidden="true">code</span><span>Codice</span></a></li>
+        <li><a class="drawer-link" href="https://aurastudioitalia.it/dona.html"><span class="icon" aria-hidden="true">favorite</span><span>Dona</span></a></li>
+        <li><a class="drawer-link" href="https://support.aurastudioitalia.it"><span class="icon" aria-hidden="true">support_agent</span><span>Supporto</span></a></li>
+        <li><a class="drawer-link" href="https://aurastudioitalia.it"><span class="icon" aria-hidden="true">language</span><span>Sito Aura</span></a></li>
+    </ul>
+    <hr class="divider">
+    <p class="drawer-label">Altro</p>
+    <ul role="list" class="drawer-list">
+        <li><a class="drawer-link" href="https://apps.aurastudioitalia.it"><span class="icon" aria-hidden="true">apps</span><span>Launchboard</span></a></li>
+        <li><a class="drawer-link" href="https://discord.gg/JQJyEuufU9"><span class="icon" aria-hidden="true">forum</span><span>Community su Discord</span></a></li>
+        <li><a class="drawer-link" href="https://privacy.aurastudioitalia.it"><span class="icon" aria-hidden="true">shield_person</span><span>Centro Privacy</span></a></li>
+    </ul>
+  </nav>
+  <div class="drawer-foot">
+    <a class="btn btn-filled btn-m" href="/nyra/#installa"><span class="icon" aria-hidden="true">download</span><span class="btn-label">Installa Nyra</span></a>
+  </div>
+</dialog>
+
+<main id="contenuto" tabindex="-1">
+
+  <p class="visually-hidden" role="status" id="stato-copia"></p>
+  <section class="page-hero wrap" aria-labelledby="titolo-nyra">
+    <div class="page-hero-copy">
+      <p class="kicker"><span class="icon" aria-hidden="true">terminal</span>Nyra CLI</p>
+      <h1 class="display" id="titolo-nyra">Nyra, <span class="grad">nel terminale</span></h1>
+      <p class="lead">L'assistente AI di Aura a riga di comando, per Linux e macOS. Qui trovi come installarla, aggiornarla e rimuoverla.</p>
+      <div class="actions">
+        <a class="btn btn-filled btn-l" href="#installa"><span class="icon" aria-hidden="true">download</span><span class="btn-label">Installa</span></a>
+        <a class="btn btn-tonal btn-l" href="#disinstalla"><span class="icon" aria-hidden="true">delete</span><span class="btn-label">Disinstalla</span></a>
+        <a class="btn btn-outlined btn-l" href="https://github.com/AuraStudioItalia/nyra-cli"><span class="icon" aria-hidden="true">code</span><span class="btn-label">Codice sorgente</span></a>
+      </div>
+    </div>
+    <div class="page-hero-art" aria-hidden="true">
+      <span class="hero-shape shape-cookie9"></span>
+      <span class="hero-shape-icon"><img class="nyra-mark" src="/images/nyra.webp" width="128" height="128" alt=""></span>
+    </div>
+  </section>
+
+  <section class="section-tight wrap" id="installa" aria-labelledby="titolo-installa">
+    <div class="section-head reveal">
+      <h2 class="headline" id="titolo-installa">Installa Nyra CLI</h2>
+      <p class="lead">Apri il terminale, incolla questo comando e premi Invio. Non serve <code>sudo</code>.</p>
+    </div>
+    <div class="guide">
+      <div class="reveal">
+        <div class="cmd">
+          <pre tabindex="0" role="region" aria-label="comando di installazione"><code>curl -fsSL https://cli.aurastudioitalia.it/nyra/install.sh | sh</code></pre>
+          <button class="btn btn-tonal btn-s" type="button" data-copy="curl -fsSL https://cli.aurastudioitalia.it/nyra/install.sh | sh" data-status="stato-copia" aria-label="Copia: comando di installazione"><span class="icon" aria-hidden="true">content_copy</span><span class="btn-label">Copia</span></button>
+        </div>
+      </div>
+      <p>Alla fine scrivi <code>nyra</code> in qualsiasi cartella. Al primo avvio ti chiede email e password del tuo account Aura: se non ce l'hai, <a href="https://account.aurastudioitalia.it/">crealo qui</a> e verifica l'email.</p>
+      <div class="card card-filled guide-main reveal">
+        <h3 class="title-l">Cosa serve e cosa cambia sul computer</h3>
+        <dl class="facts">
+          <div><dt>Sistema</dt><dd>Linux o macOS, con processore x86-64 o ARM a 64 bit.</dd></div>
+          <div><dt>Programmi</dt><dd><code>curl</code>, <code>tar</code> e <code>awk</code>, di solito già presenti. Go non è necessario: se manca, lo script ne usa una copia temporanea.</dd></div>
+          <div><dt>Tempo</dt><dd>Se deve compilare Nyra dai sorgenti può volerci qualche minuto.</dd></div>
+          <div><dt>Programma</dt><dd><code>~/.local/share/nyra-cli</code></dd></div>
+          <div><dt>Collegamento</dt><dd><code>~/.local/bin/nyra</code></dd></div>
+        </dl>
+        <p>Vuoi controllare prima di eseguire? <a href="/nyra/install.sh">Leggi lo script di installazione</a>.</p>
+      </div>
+      <div class="faq">
+        <details class="faq-item">
+          <summary><span>Il terminale risponde «command not found»</span><span class="icon faq-chevron" aria-hidden="true">expand_more</span></summary>
+          <div class="faq-body">
+            <p>La cartella <code>~/.local/bin</code> non è nel PATH. Aggiungila con il comando per la tua shell, poi riapri il terminale.</p>
+            <br>
+        <div data-tabs>
+          <div class="tabs" role="tablist" aria-label="Scegli la tua shell">
+            <button class="tab" type="button" role="tab" id="tab-zsh" aria-controls="path-zsh" aria-selected="true">zsh</button>
+            <button class="tab" type="button" role="tab" id="tab-bash" aria-controls="path-bash" aria-selected="false" tabindex="-1">bash</button>
+            <button class="tab" type="button" role="tab" id="tab-fish" aria-controls="path-fish" aria-selected="false" tabindex="-1">fish</button>
+          </div>
+          <div role="tabpanel" id="path-zsh" aria-labelledby="tab-zsh"><div class="cmd">
+          <pre tabindex="0" role="region" aria-label="PATH con zsh"><code>echo 'export PATH="$HOME/.local/bin:$PATH"' &gt;&gt; ~/.zshrc</code></pre>
+          <button class="btn btn-tonal btn-s" type="button" data-copy="echo &#x27;export PATH=&quot;$HOME/.local/bin:$PATH&quot;&#x27; &gt;&gt; ~/.zshrc" data-status="stato-copia" aria-label="Copia: PATH con zsh"><span class="icon" aria-hidden="true">content_copy</span><span class="btn-label">Copia</span></button>
+        </div></div>
+          <div role="tabpanel" id="path-bash" aria-labelledby="tab-bash" hidden><div class="cmd">
+          <pre tabindex="0" role="region" aria-label="PATH con bash"><code>echo 'export PATH="$HOME/.local/bin:$PATH"' &gt;&gt; ~/.bashrc</code></pre>
+          <button class="btn btn-tonal btn-s" type="button" data-copy="echo &#x27;export PATH=&quot;$HOME/.local/bin:$PATH&quot;&#x27; &gt;&gt; ~/.bashrc" data-status="stato-copia" aria-label="Copia: PATH con bash"><span class="icon" aria-hidden="true">content_copy</span><span class="btn-label">Copia</span></button>
+        </div></div>
+          <div role="tabpanel" id="path-fish" aria-labelledby="tab-fish" hidden><div class="cmd">
+          <pre tabindex="0" role="region" aria-label="PATH con fish"><code>fish_add_path ~/.local/bin</code></pre>
+          <button class="btn btn-tonal btn-s" type="button" data-copy="fish_add_path ~/.local/bin" data-status="stato-copia" aria-label="Copia: PATH con fish"><span class="icon" aria-hidden="true">content_copy</span><span class="btn-label">Copia</span></button>
+        </div></div>
+        </div>
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary><span>Preferisco compilarla a mano</span><span class="icon faq-chevron" aria-hidden="true">expand_more</span></summary>
+          <div class="faq-body">
+            <p>Servono Git e <a href="https://go.dev/dl/">Go</a> 1.26 o successivo.</p>
+            <br>
+        <div class="cmd">
+          <pre tabindex="0" role="region" aria-label="compilazione manuale"><code>git clone https://github.com/AuraStudioItalia/nyra-cli
+cd nyra-cli
+go build -o nyra ./cmd/nyra
+./nyra</code></pre>
+          <button class="btn btn-tonal btn-s" type="button" data-copy="git clone https://github.com/AuraStudioItalia/nyra-cli
+cd nyra-cli
+go build -o nyra ./cmd/nyra
+./nyra" data-status="stato-copia" aria-label="Copia: compilazione manuale"><span class="icon" aria-hidden="true">content_copy</span><span class="btn-label">Copia</span></button>
+        </div>
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-tight wrap" id="aggiorna" aria-labelledby="titolo-aggiorna">
+    <div class="section-head reveal">
+      <h2 class="headline" id="titolo-aggiorna">Aggiorna</h2>
+      <p class="lead">Rilancia il comando di installazione: sostituisce la versione precedente e non tocca il tuo accesso.</p>
+    </div>
+    <div class="guide">
+      <div class="cmd">
+          <pre tabindex="0" role="region" aria-label="comando di aggiornamento"><code>curl -fsSL https://cli.aurastudioitalia.it/nyra/install.sh | sh</code></pre>
+          <button class="btn btn-tonal btn-s" type="button" data-copy="curl -fsSL https://cli.aurastudioitalia.it/nyra/install.sh | sh" data-status="stato-copia" aria-label="Copia: comando di aggiornamento"><span class="icon" aria-hidden="true">content_copy</span><span class="btn-label">Copia</span></button>
+        </div>
+    </div>
+  </section>
+
+  <section class="section-tight wrap" id="disinstalla" aria-labelledby="titolo-disinstalla">
+    <div class="section-head reveal">
+      <h2 class="headline" id="titolo-disinstalla">Disinstalla Nyra CLI</h2>
+      <p class="lead">Questo comando rimuove il programma e il collegamento creati dall'installazione.</p>
+    </div>
+    <div class="guide">
+      <div class="cmd">
+          <pre tabindex="0" role="region" aria-label="comando di disinstallazione"><code>curl -fsSL https://cli.aurastudioitalia.it/nyra/uninstall.sh | sh</code></pre>
+          <button class="btn btn-tonal btn-s" type="button" data-copy="curl -fsSL https://cli.aurastudioitalia.it/nyra/uninstall.sh | sh" data-status="stato-copia" aria-label="Copia: comando di disinstallazione"><span class="icon" aria-hidden="true">content_copy</span><span class="btn-label">Copia</span></button>
+        </div>
+      <div class="card card-filled guide-main reveal">
+        <h3 class="title-l">Rimuovi anche l'accesso salvato</h3>
+        <p>Di norma l'accesso al tuo account resta su questo computer, così lo ritrovi se reinstalli Nyra. Per eliminare anche quello aggiungi <code>--purge</code>:</p>
+        <div class="cmd">
+          <pre tabindex="0" role="region" aria-label="disinstallazione completa"><code>curl -fsSL https://cli.aurastudioitalia.it/nyra/uninstall.sh | sh -s -- --purge</code></pre>
+          <button class="btn btn-tonal btn-s" type="button" data-copy="curl -fsSL https://cli.aurastudioitalia.it/nyra/uninstall.sh | sh -s -- --purge" data-status="stato-copia" aria-label="Copia: disinstallazione completa"><span class="icon" aria-hidden="true">content_copy</span><span class="btn-label">Copia</span></button>
+        </div>
+        <p>In entrambi i casi chat, memoria e preferenze restano nel tuo account Aura. <a href="/nyra/uninstall.sh">Leggi lo script di disinstallazione</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section wrap" aria-labelledby="titolo-codice">
+    <div class="callout card-tertiary reveal">
+      <span class="icon" aria-hidden="true">code</span>
+      <div>
+        <h2 class="title-l" id="titolo-codice">Il codice è aperto</h2>
+        <p>Nyra CLI è scritta in Go e distribuita con licenza GNU AGPLv3. Su GitHub trovi i sorgenti e la guida completa ai comandi.</p>
+      </div>
+      <div class="callout-actions">
+        <a class="btn btn-inverse btn-m" href="https://github.com/AuraStudioItalia/nyra-cli"><span class="btn-label">Apri su GitHub</span><span class="icon" aria-hidden="true">arrow_forward</span></a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="https://aurastudioitalia.it">
+          <img src="/images/aura.jpg" width="40" height="40" alt="">
+          <span class="brand-name">Aura Studio Italia</span>
+        </a>
+        <p>Un collettivo di giovani sviluppatori italiani. Creiamo app gratuite e open source per semplificare la vita di tutti i giorni.</p>
+        <ul class="socials" role="list" aria-label="Aura sui social">
+            <li><a class="icon-btn icon-btn-tonal" href="https://discord.gg/JQJyEuufU9" aria-label="Discord"><svg class="brand-icon" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg></a></li><li><a class="icon-btn icon-btn-tonal" href="https://instagram.com/aurastudio.italia" aria-label="Instagram"><svg class="brand-icon" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg></a></li><li><a class="icon-btn icon-btn-tonal" href="https://tiktok.com/@aurastudio.italia" aria-label="TikTok"><svg class="brand-icon" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></a></li><li><a class="icon-btn icon-btn-tonal" href="https://youtube.com/@aurastudio.italia" aria-label="YouTube"><svg class="brand-icon" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a></li><li><a class="icon-btn icon-btn-tonal" href="https://github.com/AuraStudioItalia" aria-label="GitHub"><svg class="brand-icon" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a></li>
+          </ul>
+      </div>
+      <nav class="footer-col" aria-labelledby="footer-col-0">
+        <h2 class="title-s" id="footer-col-0">Strumenti</h2>
+        <ul role="list">
+          <li><a href="/nyra/">Nyra CLI</a></li>
+          <li><a href="/nyra/#installa">Installa Nyra</a></li>
+          <li><a href="/nyra/#disinstalla">Disinstalla Nyra</a></li>
+          <li><a href="https://github.com/AuraStudioItalia/nyra-cli">Codice di Nyra CLI</a></li>
+        </ul>
+      </nav>
+      <nav class="footer-col" aria-labelledby="footer-col-1">
+        <h2 class="title-s" id="footer-col-1">Aura</h2>
+        <ul role="list">
+          <li><a href="https://aurastudioitalia.it">Sito di Aura</a></li>
+          <li><a href="https://aurastudioitalia.it/progetti.html">App e progetti</a></li>
+          <li><a href="https://aurastudioitalia.it/staff.html">Lo staff</a></li>
+          <li><a href="https://aurastudioitalia.it/dona.html">Sostienici</a></li>
+          <li><a href="https://support.aurastudioitalia.it">Supporto</a></li>
+        </ul>
+      </nav>
+      <nav class="footer-col" aria-labelledby="footer-col-2">
+        <h2 class="title-s" id="footer-col-2">Legale</h2>
+        <ul role="list">
+          <li><a href="https://privacy.aurastudioitalia.it">Centro Privacy</a></li>
+          <li><a href="https://privacy.aurastudioitalia.it/tos.html">Termini di Servizio</a></li>
+          <li><a href="https://privacy.aurastudioitalia.it/privacypolicy.html">Privacy Policy</a></li>
+          <li><a href="https://www.gnu.org/licenses/agpl-3.0.html">Licenza di Nyra CLI (AGPLv3)</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 Aura Studio Italia</p>
+      <p>Aura CLI</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

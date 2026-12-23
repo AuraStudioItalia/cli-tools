@@ -1,0 +1,151 @@
+/* =========================================================
+   Stili del sito CLI: si aggiungono ad aura.css
+   ========================================================= */
+
+:root { --mono: ui-monospace, 'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace; }
+
+.brand-tag {
+  padding: 4px 10px;
+  border-radius: var(--md-sys-shape-corner-full);
+  background: var(--md-sys-color-primary-container);
+  color: var(--md-sys-color-on-primary-container);
+  font-size: 0.8125rem;
+  font-weight: 700;
+}
+
+/* --- Intestazione della home (dal sito Aura) --- */
+.home-hero {
+  display: grid;
+  grid-template-columns: 1fr 1.05fr;
+  align-items: center;
+  gap: clamp(24px, 4vw, 64px);
+  padding-block: clamp(32px, 6vw, 72px) clamp(24px, 4vw, 48px);
+}
+.home-hero > * { min-width: 0; }
+.home-hero .lead { margin-top: 20px; }
+.home-hero .chips { margin-top: 28px; }
+
+.term-stage { position: relative; padding: clamp(24px, 4vw, 48px) 0; }
+.term-stage-shape {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(100%, 520px);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  background: linear-gradient(145deg, var(--md-sys-color-primary-container), var(--md-sys-color-tertiary-container));
+  animation: shape-spin 60s linear infinite;
+}
+
+/* --- Finestra del terminale: scura in entrambi i temi, con i colori di Nyra CLI --- */
+.term {
+  position: relative;
+  border-radius: var(--md-sys-shape-corner-extra-large);
+  background: #1c1622;
+  color: #ececf1;
+  box-shadow: var(--md-sys-elevation-3);
+  overflow: hidden;
+}
+.term-bar { display: flex; align-items: center; gap: 8px; padding: 14px 20px; background: #282030; }
+.term-dot { width: 12px; height: 12px; border-radius: 50%; background: #5b4d66; }
+.term-title { margin-left: 8px; font-size: 0.875rem; font-weight: 600; color: #b9adc2; }
+.term-body {
+  padding: 20px;
+  font-family: var(--mono);
+  font-size: clamp(0.8125rem, 0.75rem + 0.25vw, 0.9375rem);
+  line-height: 1.65;
+}
+.term-body p + p { margin-top: 14px; }
+.term-dim { color: #a59bb0; }
+.term-accent { color: #b6a6ff; font-weight: 700; }
+.term-you { padding: 2px 8px; margin-inline: -8px; border-radius: 6px; background: #30283b; }
+.term-prompt { padding-block: 10px; border-block: 1px solid #4a4470; }
+.term-caret {
+  display: inline-block;
+  width: 0.55em;
+  height: 1.1em;
+  vertical-align: text-bottom;
+  background: #b6a6ff;
+  animation: caret 1.1s steps(1) infinite;
+}
+@keyframes caret { 50% { opacity: 0; } }
+
+/* --- Principi (dal sito Aura) --- */
+.principle { gap: 14px; }
+.principle-shape { display: grid; place-items: center; width: 72px; height: 72px; background: var(--md-sys-color-secondary); }
+.principle-shape .icon { font-size: 32px; color: var(--md-sys-color-on-secondary); }
+.card-primary .principle-shape { background: var(--md-sys-color-primary); }
+.card-primary .principle-shape .icon { color: var(--md-sys-color-on-primary); }
+.card-tertiary .principle-shape { background: var(--md-sys-color-tertiary); }
+.card-tertiary .principle-shape .icon { color: var(--md-sys-color-on-tertiary); }
+
+/* --- Strumenti --- */
+.tools { display: grid; grid-template-columns: 1.7fr 1fr; gap: 16px; }
+.tools > * { min-width: 0; }
+.tool { padding: clamp(24px, 4vw, 40px); }
+.tool .chips { margin-block: 4px 8px; }
+.tool .actions { margin-top: 12px; }
+.tool-soon { justify-content: center; }
+
+/* --- Comandi da copiare --- */
+.cmd {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  padding: 8px 8px 8px 20px;
+  border-radius: var(--md-sys-shape-corner-large-increased);
+  background: #1c1622;
+  color: #ececf1;
+}
+.cmd pre {
+  flex: 1;
+  min-width: 0;
+  padding-block: 10px;
+  overflow-x: auto;
+  font-family: var(--mono);
+  font-size: 0.875rem;
+  line-height: 1.6;
+  scrollbar-width: thin;
+  scrollbar-color: #5b4d66 transparent;
+}
+.cmd code { font: inherit; }
+.cmd .btn { flex-shrink: 0; }
+.cmd pre:focus-visible { outline-color: #fea9ff; }
+@media (max-width: 640px) {
+  .cmd { flex-direction: column; align-items: stretch; gap: 4px; padding: 10px 14px 14px; }
+}
+:is(p, li, dd, td) > code {
+  padding: 2px 6px;
+  border-radius: 6px;
+  background: var(--md-sys-color-surface-container-highest);
+  font-family: var(--mono);
+  font-size: 0.9em;
+  overflow-wrap: anywhere;
+}
+
+/* --- Guida --- */
+.nyra-mark { width: 50%; border-radius: 50%; }
+.guide { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; max-width: 920px; }
+.guide .faq { grid-template-columns: minmax(0, 1fr); }
+.guide > * { min-width: 0; }
+.guide .card { min-width: 0; }
+.guide-main { padding: clamp(24px, 4vw, 40px); gap: 16px; }
+.guide .tabs { grid-template-columns: repeat(3, 1fr); max-width: 420px; }
+.guide [role="tabpanel"] { margin-top: 12px; }
+.guide .bullet-list { gap: 8px; }
+.facts { display: grid; gap: 14px; }
+.facts > div { display: grid; grid-template-columns: 180px 1fr; gap: 4px 20px; }
+.facts dt { font-weight: 650; }
+.facts dd { color: var(--md-sys-color-on-surface-variant); min-width: 0; }
+@media (max-width: 640px) { .facts > div { grid-template-columns: 1fr; } }
+
+@media (max-width: 960px) {
+  .home-hero, .tools { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+  .home-hero .actions .btn { width: 100%; }
+}
+@media (max-width: 420px) {
+  .top-cta { display: none; }
+}
